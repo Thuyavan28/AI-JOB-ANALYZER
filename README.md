@@ -91,12 +91,52 @@ Once you finish learning a skill from your roadmap, you must prove it:
    npm run dev
    ```
 
-## 📸 Output & Flow
-1. **Dashboard**: Get an overview of your verified skills and recent analyses.
-2. **Job Analyzer**: Paste a Job Description and upload your Resume.
-3. **Resume Intelligence**: View your semantic score, hidden skills, and simulate future scores.
-4. **Learning Roadmap**: Follow your generated plan to bridge the skill gap.
-5. **Mock Interviews**: Test your knowledge and earn verified skill badges.
+## 📁 Folder Structure
+
+```text
+AI-JOB-ANALYZER/
+├── client/                     # React Frontend
+│   ├── src/
+│   │   ├── components/         # Reusable UI components & layouts
+│   │   ├── lib/                # API and Supabase clients
+│   │   ├── pages/              # Main application views (Dashboard, Analyzer, etc.)
+│   │   ├── store/              # Zustand state management
+│   │   ├── App.jsx             # React Router configuration
+│   │   └── index.css           # Global CSS and custom design tokens
+│   └── package.json
+├── server/                     # Node.js Express Backend
+│   ├── src/
+│   │   ├── config/             # Environment & Supabase config
+│   │   ├── controllers/        # Request handlers for routes
+│   │   ├── middleware/         # Auth and rate-limiting middleware
+│   │   ├── routes/             # API route definitions
+│   │   └── services/           # Core AI & Business logic (Gemini integration)
+│   └── package.json
+└── supabase/
+    └── migrations/             # SQL schema files for PostgreSQL
+```
+
+## 📸 Outputs & App Flow
+
+1. **Dashboard**
+   - **Output**: A unified control center showing your overall ATS match score across recent analyses, your active learning roadmap items, and the number of verified skills you've achieved.
+
+2. **Job Analyzer**
+   - **Output**: Takes your resume and a target job description, parses them, and returns an initial score based on exact keywords, soft skills, and experience match.
+
+3. **Resume Intelligence Page**
+   - **Output 1 (Hidden Skills)**: Displays skills the AI inferred you have based on your resume (e.g., inferring "JavaScript" from "React").
+   - **Output 2 (Score Simulator)**: An interactive widget allowing you to toggle missing skills to see how they would mathematically improve your final ATS score.
+   - **Output 3 (Company Readiness)**: A breakdown of your readiness for FAANG, Product, or Service companies, outlining specific projects and interview topics you need to work on.
+
+4. **Learning Roadmap Page**
+   - **Output 1 (Timeline)**: A beautiful 30-day chronological plan, dividing your missing skills into weeks and estimating hours required for each.
+   - **Output 2 (Dependency Tree)**: Visually maps out which skills unlock other skills (e.g., learn Python before Django).
+   - **Action**: You can mark skills as "In Progress" or "Complete".
+
+5. **Mock Interviews Page**
+   - **Output 1 (Test Generation)**: Generates 10 customized questions dynamically using the Job Description and your Experience Level.
+   - **Output 2 (Evaluation)**: Analyzes your typed answers for technical correctness, concept clarity, and relevance, providing a detailed AI critique and a final score out of 100%. Pass to earn a "Verified Skill" badge!
 
 ---
 *Built with ❤️ to help candidates beat the ATS and land their dream jobs.*
